@@ -1,0 +1,12 @@
+{
+  "output": "data/processed/listing_summaries_10k.jsonl",
+  "counts": {
+    "processed": 10000,
+    "complete": 9315,
+    "missing_2_features": 626
+  },
+  "complete_fraction": 0.9315,
+  "input_csv": "data/processed/listing_sample_10k.csv",
+  "signals_file": "data/processed/listing_signals_full.jsonl",
+  "note": "Completeness checks presence only, not factual correctness or ROUGE quality."
+}
