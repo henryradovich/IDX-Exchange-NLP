@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TOKENIZERS_PARALLELISM=false \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    NLP_PROJECT_ROOT=/app
+WORKDIR /app
+COPY requirements-week10.txt ./
+RUN pip install --no-cache-dir -r requirements-week10.txt && \
+    useradd --create-home --uid 10001 apiuser
+COPY api/ ./api/
+COPY scripts/ ./scripts/
+RUN mkdir -p /app/data/processed /app/models && chown -R apiuser:apiuser /app
+USER apiuser
+EXPOSE 8000
+# One worker: in-memory limiter & cache are intentionally per process.
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
