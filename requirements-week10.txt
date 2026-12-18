@@ -1,4 +1,7 @@
 # API core (Python 3.11–3.13 recommended for compiled ML dependencies)
+nltk==3.8.1
+spacy==3.6.0
+jupyter==1.0.0
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 pydantic>=2.6,<3

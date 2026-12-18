@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from time import monotonic, perf_counter, sleep
 from urllib.parse import urlsplit, quote
 import requests
+import os
 
 class APIError(RuntimeError):
     def __init__(self, message, status=None):
@@ -20,9 +21,24 @@ class Reply:
 class APIClient:
     def __init__(self, base_url, key='', *, transport=None, min_interval=.15):
         parsed = urlsplit(base_url)
-        if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
-            raise ValueError('Set NLP_API_URL to an HTTP(S) API base URL without credentials, query or fragment.')
-        if parsed.scheme == 'http' and parsed.hostname not in ('127.0.0.1', 'localhost', '::1', 'nlp-api'):
+        trusted_http_hosts = {
+            '127.0.0.1',
+            'localhost',
+            '::1',
+            'nlp-api',
+        }
+
+        internal_host = os.getenv(
+            'NLP_INTERNAL_API_HOST', ''
+        ).strip().lower()
+
+        if internal_host:
+            trusted_http_hosts.add(internal_host)
+
+        if (
+            parsed.scheme == 'http'
+            and parsed.hostname not in trusted_http_hosts
+        ):
             raise ValueError('Use HTTPS for a remote API.')
         self.base = base_url.rstrip('/')
         self.headers = {'Accept': 'application/json'}
