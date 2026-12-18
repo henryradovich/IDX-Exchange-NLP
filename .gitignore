@@ -14,11 +14,9 @@ __pycache__/
 # Large generated datasets
 data/processed/search_index/
 data/processed/search_index_10k/
-data/processed/listing_sample_10k.csv
 data/processed/listing_signals_full.jsonl
 data/processed/listing_summaries_10k.jsonl
 data/processed/week9_compliance_10k.jsonl
-data/schema.json
 
 
 # Environment files
