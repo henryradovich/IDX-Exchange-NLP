@@ -23,3 +23,6 @@ data/schema.json
 
 # Environment files
 .env
+.env.*
+!.env.example
+!.env.*.example

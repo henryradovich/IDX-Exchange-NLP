@@ -11,8 +11,8 @@ paths = {
     'taxonomy': Path(os.environ.get('NLP_TAXONOMY_PATH', root/'data/processed/taxonomy.json')),
     'schema': Path(os.environ.get('NLP_SCHEMA_PATH', root/'data/schema.json')),
     'listings': Path(os.environ.get('NLP_LISTINGS_CSV', root/'data/processed/listing_sample_10k.csv')),
-    'intent': Path(os.environ.get('NLP_INTENT_MODEL', root/'models/intent_classifier.joblib')),
-    'index': Path(os.environ.get('NLP_FAISS_INDEX', root/'data/processed/search_index_10k')),
+    'intent': Path(os.environ.get('NLP_INTENT_MODEL', root/'data/models/intent_classifier.joblib')),
+    'index': Path(os.environ.get('NLP_FAISS_INDEX', root/'data/processed/search_index')),
 }
 for name, path in paths.items():
     if not path.is_absolute():

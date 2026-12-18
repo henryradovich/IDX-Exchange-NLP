@@ -1,0 +1,15 @@
+# API core (Python 3.11–3.13 recommended for compiled ML dependencies)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.6,<3
+httpx>=0.27,<1
+pytest>=8,<10
+# Existing Weeks 3–9 dependencies for real NLP functionality
+numpy>=1.26,<3
+pandas>=2.0,<3
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+joblib>=1.3,<2
+rank-bm25>=0.2.2,<1
+faiss-cpu>=1.8,<2
+sentence-transformers>=3,<6

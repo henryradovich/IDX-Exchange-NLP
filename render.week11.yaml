@@ -1,0 +1,17 @@
+# Reference configuration. Render's default Blueprint filename is render.yaml.
+# Frontend ONLY; provision an authorized HTTPS Week 10 backend separately.
+services:
+  - type: web
+    name: real-estate-nlp-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.week11
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: NLP_API_URL
+        sync: false
+      - key: NLP_API_KEY
+        sync: false
+      - key: DEMO_ACCESS_PASSWORD
+        sync: false

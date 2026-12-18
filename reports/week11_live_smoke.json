@@ -1,0 +1,123 @@
+{
+  "source": "live Week 10 HTTP API",
+  "checks": [
+    {
+      "query_number": 1,
+      "blocked": false,
+      "overlap": {
+        "shared": 1,
+        "semantic_only": 0,
+        "bm25_only": 0,
+        "jaccard": 1.0
+      },
+      "errors": {},
+      "summary_checked": true,
+      "detail_checked": true
+    },
+    {
+      "query_number": 2,
+      "blocked": false,
+      "overlap": {
+        "shared": 0,
+        "semantic_only": 3,
+        "bm25_only": 3,
+        "jaccard": 0.0
+      },
+      "errors": {},
+      "summary_checked": true,
+      "detail_checked": true
+    },
+    {
+      "query_number": 3,
+      "blocked": true,
+      "overlap": null,
+      "errors": {},
+      "summary_checked": false,
+      "detail_checked": false
+    }
+  ],
+  "aggregate": {
+    "queries": 3,
+    "blocked": 1,
+    "journey_mean_ms": 887.124972010497,
+    "engines": {
+      "semantic": {
+        "attempts": 2,
+        "successful": 2,
+        "failures": 0,
+        "mean_ms": 491.51106250064913,
+        "p50_ms": 491.51106250064913,
+        "p95_ms": 503.4772937404341,
+        "nonempty_rate": 1.0,
+        "cache_hits": 0,
+        "cache_misses": 2,
+        "miss_mean_ms": 491.51106250064913,
+        "feedback_count": 0,
+        "positive_feedback_rate": null
+      },
+      "bm25": {
+        "attempts": 2,
+        "successful": 2,
+        "failures": 0,
+        "mean_ms": 106.34983349882532,
+        "p50_ms": 106.34983349882532,
+        "p95_ms": 144.1920583587489,
+        "nonempty_rate": 1.0,
+        "cache_hits": 0,
+        "cache_misses": 2,
+        "miss_mean_ms": 106.34983349882532,
+        "feedback_count": 0,
+        "positive_feedback_rate": null
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ce21cf1fd4c34ae4a11d363ff6793b0c",
+      "engines": {
+        "semantic": {
+          "ok": true,
+          "count": 1,
+          "latency_ms": 504.8068749892991,
+          "cache": "MISS"
+        },
+        "bm25": {
+          "ok": true,
+          "count": 1,
+          "latency_ms": 148.39675000985153,
+          "cache": "MISS"
+        }
+      },
+      "blocked": false,
+      "ratings": {},
+      "journey_ms": 1268.3142500172835
+    },
+    {
+      "id": "efa77c5d10db487c9f1f44370e0a6437",
+      "engines": {
+        "bm25": {
+          "ok": true,
+          "count": 3,
+          "latency_ms": 64.30291698779911,
+          "cache": "MISS"
+        },
+        "semantic": {
+          "ok": true,
+          "count": 3,
+          "latency_ms": 478.21525001199916,
+          "cache": "MISS"
+        }
+      },
+      "blocked": false,
+      "ratings": {},
+      "journey_ms": 1242.2447499993723
+    },
+    {
+      "id": "46740fac905d4cc2aaa6adb7bca4a851",
+      "engines": {},
+      "blocked": true,
+      "ratings": {},
+      "journey_ms": 150.81591601483524
+    }
+  ]
+}

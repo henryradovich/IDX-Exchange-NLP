@@ -10,10 +10,10 @@ services:
     environment:
       NLP_PROJECT_ROOT: /app
       NLP_LISTINGS_CSV: /app/data/processed/listing_sample_10k.csv
-      NLP_FAISS_INDEX: /app/data/processed/search_index_10k
+      NLP_FAISS_INDEX: /app/data/processed/search_index
       NLP_TAXONOMY_PATH: /app/data/processed/taxonomy.json
       NLP_SCHEMA_PATH: /app/data/schema.json
-      NLP_INTENT_MODEL: /app/models/intent_classifier.joblib
+      NLP_INTENT_MODEL: /app/data/models/intent_classifier.joblib
     volumes:
       - ./data:/app/data:ro
       - ./models:/app/models:ro

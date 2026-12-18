@@ -1,0 +1,15 @@
+# Combine with docker-compose.week10.yml; no database or index copies.
+services:
+  nlp-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile.week11
+    ports:
+      - "127.0.0.1:8501:8501"
+    env_file:
+      - .env.week10
+    environment:
+      NLP_API_URL: http://nlp-api:8000
+    depends_on:
+      nlp-api:
+        condition: service_healthy
